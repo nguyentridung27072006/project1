@@ -1,0 +1,197 @@
+/* ✨ GLOBAL STYLES */
+body {
+  font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #9ad0ec, #b8e0d2, #f9f7d9);
+  background-size: 300% 300%;
+  animation: bgMove 15s ease infinite;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🌙 DARK MODE */
+body.dark-mode {
+  background: linear-gradient(135deg, #202124, #2b2c2f, #3a3b3f);
+  color: #f5f5f5;
+}
+
+/* 🧊 GLASS CONTAINER */
+.table-container {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .table-container {
+  background: rgba(40, 40, 40, 0.6);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* 🧾 TABLE */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 700px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+caption {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: left;
+  letter-spacing: 1px;
+}
+
+th, td {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 14px 18px;
+  text-align: center;
+  transition: background 0.3s, color 0.3s;
+}
+
+th {
+  background: linear-gradient(135deg, #70c1b3, #afe9e0);
+  color: #1b1b1b;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+body.dark-mode th {
+  background: linear-gradient(135deg, #4c8a7c, #1f4037);
+  color: #f0f0f0;
+}
+
+tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.6); }
+tr:nth-child(odd) { background-color: rgba(255, 255, 255, 0.8); }
+tr:hover { background-color: rgba(174, 243, 229, 0.9); }
+
+body.dark-mode tr:nth-child(even),
+body.dark-mode tr:nth-child(odd) {
+  background-color: rgba(50, 50, 50, 0.7);
+}
+
+body.dark-mode tr:hover {
+  background-color: rgba(60, 80, 80, 0.8);
+}
+
+/* 🧠 INPUTS */
+input[type="text"] {
+  width: 90%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+body.dark-mode input[type="text"] {
+  background: rgba(80, 80, 80, 0.8);
+  color: #fff;
+  border: 1px solid #999;
+}
+
+input[type="text"]:focus {
+  border-color: #4ab7b6;
+  box-shadow: 0 0 8px rgba(74, 183, 182, 0.5);
+  transform: scale(1.03);
+}
+
+/* 📋 STT column */
+td:first-child {
+  font-weight: bold;
+  background-color: rgba(234, 255, 252, 0.9);
+  color: #3a7574;
+}
+
+body.dark-mode td:first-child {
+  background-color: rgba(60, 80, 80, 0.7);
+  color: #a9e5e5;
+}
+
+/* ➕ ADD BUTTON */
+#addRowBtn {
+  margin-top: 25px;
+  background: linear-gradient(135deg, #4ab7b6, #67d4c3);
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(74, 183, 182, 0.4);
+}
+
+#addRowBtn:hover {
+  background: linear-gradient(135deg, #3ca1a0, #50c1b0);
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(74, 183, 182, 0.6);
+}
+
+/* 🗑️ DELETE BUTTON */
+.deleteBtn {
+  background: linear-gradient(135deg, #ff6b6b, #ff4d4d);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 6px rgba(255, 77, 77, 0.3);
+}
+
+.deleteBtn:hover {
+  background: linear-gradient(135deg, #ff4a4a, #e63946);
+  transform: scale(1.08);
+  box-shadow: 0 5px 10px rgba(255, 77, 77, 0.5);
+}
+
+/* 🌞 DARK MODE THEME TOGGLE */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+#toggleThemeBtn {
+  background: linear-gradient(135deg, #ffe66d, #ffd43b);
+  color: #222;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#toggleThemeBtn:hover {
+  transform: scale(1.05);
+}
+
+body.dark-mode #toggleThemeBtn {
+  background: linear-gradient(135deg, #4c8a7c, #1f4037);
+  color: #f5f5f5;
+}
